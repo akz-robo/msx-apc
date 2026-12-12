@@ -9,6 +9,7 @@ PASLIB.REL; L80 links only the modules the program needs (/S).
 Requirements: MSX1, MSX-DOS 1, 64KB RAM, M80.COM and L80.COM.
 
 Files
+
   APC.COM     compiler, pass 1 (syntax and semantics)
   APC2.OVL    compiler, pass 2 (code generator, loaded by APC.COM)
   APC.ERR     error messages
