@@ -1,18 +1,17 @@
 APC 1.1 - ISO 7185 Standard Pascal compiler for MSX-DOS
 ========================================================
-
-APC compiles a Standard Pascal (ISO/IEC 7185:1990, level 1, that
-is with conformant array parameters) program into M80 assembler
-source.  The standard procedures and functions are in the library
-PASLIB.REL; L80 links only the modules the program needs (/S).
-
-Requirements: MSX1, MSX-DOS 1, 64KB RAM, M80.COM and L80.COM.
-
-Files
-
-  APC.COM     compiler, pass 1 (syntax and semantics)
-  APC2.OVL    compiler, pass 2 (code generator, loaded by APC.COM)
-  APC.ERR     error messages
+\
+APC compiles a Standard Pascal (ISO/IEC 7185:1990, level 1, that\
+is with conformant array parameters) program into M80 assembler\
+source.  The standard procedures and functions are in the library\
+PASLIB.REL; L80 links only the modules the program needs (/S).\
+\
+Requirements: MSX1, MSX-DOS 1, 64KB RAM, M80.COM and L80.COM.\
+\
+Files\
+  APC.COM     compiler, pass 1 (syntax and semantics)\
+  APC2.OVL    compiler, pass 2 (code generator, loaded by APC.COM)\
+  APC.ERR     error messages\
   PASLIB.REL  runtime library (search library for L80)
   CLIB.REL    C89 library routines that Standard Pascal does not have
               (rand, qsort, atoi, time, remove ...; see CLIB.TXT)
