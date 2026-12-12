@@ -6,7 +6,7 @@ is with conformant array parameters) program into M80 assembler\
 source.  The standard procedures and functions are in the library\
 PASLIB.REL; L80 links only the modules the program needs (/S).\
 \
-Requirements: MSX1, MSX-DOS 1, 64KB RAM, M80.COM and L80.COM.\
+Requirements: MSX1, MSX-DOS 1, 64KB RAM, M80.COM and L80.COM.
 ```
 Files
   APC.COM     compiler, pass 1 (syntax and semantics)
@@ -59,42 +59,44 @@ Implementation
   strings     up to 255 characters
 ```
   conformant array parameters (level 1), e.g.
+```
     procedure p(var a: array[lo..hi: integer] of real);
+```
   Value conformant arrays are copied onto the stack at procedure
   entry.  An actual array whose index bounds lie outside the index
   type of the schema, or an index outside lo..hi, is a runtime error
   (value out of range).
-
+\
   write default field widths: integer 7, real 22, boolean 5, char 1.
   Reals are written in the form d.ddde+dd.
-
+\
   Range checks (subranges, array indexes, case selector, set elements,
   nil pointers) are on by default.  {$R-} switches them off and {$R+}
   on again.  Integer overflow is not detected.
-
+\
   The directive external declares a C routine (C calling convention
   of ACC; CLIB.REL and the C routines of PASLIB.REL), e.g.
     function pow(x, y: real): real; external;
   String constants end with a byte 0 (C strings).  See CLIB.TXT.
-
-Files
+\
+Files\
   The standard files input and output are the console.  Other file
   variables that appear in the program heading are bound to the
   command line arguments in order, e.g.
-
+```
     program tcopy(output, src, dst);     A>TCOPY OLD.TXT NEW.TXT
-
+```
   If an argument is missing, the name of the variable is used as the
   file name.  Other file variables are temporary files (PASTMPnn.$$$)
   that are deleted when the block is left.
   Text files use CR LF line ends; ^Z or the physical end ends the file.
-
-Runtime errors
+\
+Runtime errors\
   print "Runtime error: <message>" and return to MSX-DOS.  Examples:
   value out of range, nil pointer, division by zero, heap overflow,
   stack overflow, read beyond end of file, file not found.
-
-Limits of the compiler (64KB MSX)
+\
+Limits of the compiler (64KB MSX)\
   About 450 global variables, or 140 procedures, or 100 procedures and
   100 variables at the same time (the symbols of a procedure are freed
   when its body has been compiled).  Expressions may be nested about
