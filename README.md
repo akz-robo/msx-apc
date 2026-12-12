@@ -1,14 +1,15 @@
 APC 1.1 - ISO 7185 Standard Pascal compiler for MSX-DOS
 ========================================================
 \
-APC compiles a Standard Pascal (ISO/IEC 7185:1990, level 1, that\
-is with conformant array parameters) program into M80 assembler\
-source.  The standard procedures and functions are in the library\
-PASLIB.REL; L80 links only the modules the program needs (/S).\
-\
-Requirements: MSX1, MSX-DOS 1, 64KB RAM, M80.COM and L80.COM.
+APC compiles a Standard Pascal (ISO/IEC 7185:1990, level 1, that
+is with conformant array parameters) program into M80 assembler
+source.  The standard procedures and functions are in the library
+PASLIB.REL; L80 links only the modules the program needs (/S).
+
+# Requirements: #
+MSX1, MSX-DOS 1, 64KB RAM, M80.COM and L80.COM.
+# Files #
 ```
-Files
   APC.COM     compiler, pass 1 (syntax and semantics)
   APC2.OVL    compiler, pass 2 (code generator, loaded by APC.COM)
   APC.ERR     error messages
@@ -18,7 +19,7 @@ Files
   CLIB.TXT    CLIB.REL and the directive external
   *.PAS       sample programs
 ```
-Sample programs
+## Sample programs ##
 ```
   HELLO.PAS   writes a greeting
   SIEVE.PAS   sieve of Eratosthenes: the primes below 2000
@@ -33,7 +34,7 @@ Sample programs
               qsort, rand, atoi, toupper, strlen, tan
               (A>L80 CDEMO,CLIB/S,PASLIB/S,CDEMO/N/E)
 ```
-Compiling and linking
+# Compiling and linking #
 ```
   A>APC HELLO                      HELLO.PAS -> HELLO.MAC
   A>M80 =HELLO                     HELLO.MAC -> HELLO.REL
@@ -49,7 +50,7 @@ Compiling and linking
   APC.COM, APC2.OVL and APC.ERR are searched in the current drive
   and in drive A:.
 ```
-Implementation
+# Implementation #
 ```
   integer     16 bits, maxint = 32767
   real        IEEE 754 double precision (8 bytes, about 15 digits)
@@ -79,7 +80,7 @@ Implementation
     function pow(x, y: real): real; external;
   String constants end with a byte 0 (C strings).  See CLIB.TXT.
 \
-Files\
+## Files ##
   The standard files input and output are the console.  Other file
   variables that appear in the program heading are bound to the
   command line arguments in order, e.g.
@@ -91,12 +92,12 @@ Files\
   that are deleted when the block is left.
   Text files use CR LF line ends; ^Z or the physical end ends the file.
 \
-Runtime errors\
+## Runtime errors ##
   print "Runtime error: <message>" and return to MSX-DOS.  Examples:
   value out of range, nil pointer, division by zero, heap overflow,
   stack overflow, read beyond end of file, file not found.
 \
-Limits of the compiler (64KB MSX)\
+## Limits of the compiler (64KB MSX) ##
   About 450 global variables, or 140 procedures, or 100 procedures and
   100 variables at the same time (the symbols of a procedure are freed
   when its body has been compiled).  Expressions may be nested about
