@@ -7,18 +7,19 @@ source.  The standard procedures and functions are in the library\
 PASLIB.REL; L80 links only the modules the program needs (/S).\
 \
 Requirements: MSX1, MSX-DOS 1, 64KB RAM, M80.COM and L80.COM.\
-\
-Files\
-  APC.COM     compiler, pass 1 (syntax and semantics)\
-  APC2.OVL    compiler, pass 2 (code generator, loaded by APC.COM)\
-  APC.ERR     error messages\
+```
+Files
+  APC.COM     compiler, pass 1 (syntax and semantics)
+  APC2.OVL    compiler, pass 2 (code generator, loaded by APC.COM)
+  APC.ERR     error messages
   PASLIB.REL  runtime library (search library for L80)
   CLIB.REL    C89 library routines that Standard Pascal does not have
               (rand, qsort, atoi, time, remove ...; see CLIB.TXT)
   CLIB.TXT    CLIB.REL and the directive external
   *.PAS       sample programs
-
+```
 Sample programs
+```
   HELLO.PAS   writes a greeting
   SIEVE.PAS   sieve of Eratosthenes: the primes below 2000
   QUEENS.PAS  the eight queens problem (N. Wirth)
@@ -31,8 +32,9 @@ Sample programs
   CDEMO.PAS   C library routines (CLIB.REL, PASLIB.REL): date and time,
               qsort, rand, atoi, toupper, strlen, tan
               (A>L80 CDEMO,CLIB/S,PASLIB/S,CDEMO/N/E)
-
+```
 Compiling and linking
+```
   A>APC HELLO                      HELLO.PAS -> HELLO.MAC
   A>M80 =HELLO                     HELLO.MAC -> HELLO.REL
   A>L80 HELLO,PASLIB/S,HELLO/N/E   HELLO.REL -> HELLO.COM
@@ -46,15 +48,16 @@ Compiling and linking
 
   APC.COM, APC2.OVL and APC.ERR are searched in the current drive
   and in drive A:.
-
+```
 Implementation
+```
   integer     16 bits, maxint = 32767
   real        IEEE 754 double precision (8 bytes, about 15 digits)
   char        8 bit character set
   set         elements 0..255 (set of char is allowed)
   identifiers significant up to 64 characters
   strings     up to 255 characters
-
+```
   conformant array parameters (level 1), e.g.
     procedure p(var a: array[lo..hi: integer] of real);
   Value conformant arrays are copied onto the stack at procedure
